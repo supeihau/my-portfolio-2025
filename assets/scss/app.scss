@@ -1,15 +1,25 @@
-
 :root {
-  --main-yellow: #F5B85D;
-  --main-light-yellow: #FEF4EA;
-  --main-light-orange: #DFB390;
-  --main-orange: #BC5717;
-  --main-green: #6F6C3E;
-  --white: #FFFFFF;
-  --brown: #5C493E;
+  --main-yellow: #f5b85d;
+  --main-light-yellow: #fef4ea;
+  --main-light-orange: #dfb390;
+  --main-orange: #bc5717;
+  --main-green: #6f6c3e;
+  --white: #ffffff;
+  --brown: #5c493e;
+
+  // 部落格補充變數
+  --color-mustard: #edb459;
+  --color-ink-soft: #6b5547;
+  --color-ink-muted: #7a6355;
+  --color-divider: #8a7769;
+  --color-murmur: #e9c4b0;
+  --color-dict: #cfcb9a;
+  --color-grid-line: rgba(188, 87, 23, 0.07);
+  --shadow-folder: 0 10px 20px rgba(188, 87, 23, 0.25);
 }
 
-html, body {
+html,
+body {
   overflow-x: hidden;
 }
 
@@ -28,6 +38,9 @@ html, body {
 }
 .bg-green {
   background-color: var(--main-green) !important;
+}
+.bg-brown {
+  background-color: var(--brown) !important;
 }
 .bg-white {
   background-color: var(--white) !important;
@@ -113,7 +126,6 @@ html, body {
   font-size: 16px;
 }
 
-
 .custom-rounded-lg {
   border-radius: 32px !important;
 }
@@ -133,3 +145,15 @@ html, body {
   }
 }
 
+.category-all {
+  --category-color: var(--main-light-orange);
+}
+.category-murmur {
+  --category-color: var(--color-murmur);
+}
+.category-dict {
+  --category-color: var(--color-dict);
+}
+.category-talk {
+  --category-color: var(--main-yellow);
+}
