@@ -1,0 +1,4 @@
+{
+  // 讓編輯器讀到 Nuxt 產生的路徑別名（~/）和自動匯入（ref、useHead 等）的型別
+  "extends": "./.nuxt/tsconfig.json"
+}
