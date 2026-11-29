@@ -19,7 +19,7 @@
       </div>
     </div>
     
-    <div class="row d-flex flex-nowrap">
+    <div class="row d-flex flex-nowrap align-center">
       <div class="custom-icon-border mr-5"
         :class="isDesktop? 'border-size-desktop': 'd-none border-size-phone'"
         @click="openGitHub"
@@ -32,7 +32,7 @@
           format="webp"
         />
       </div>
-      <div class="custom-icon-border" 
+      <div class="custom-icon-border mr-5" 
         :class="isDesktop? 'border-size-desktop': 'd-none border-size-phone'"
         @click="sendEmail"
       >
@@ -44,6 +44,14 @@
           format="webp"
         />
       </div>
+      <NuxtLink
+        to="/blog"
+        class="custom-icon-border custom-blog-link px-3 text-brown font-weight-bold text-decoration-none"
+        :class="!isDesktop && 'd-none'"
+      >
+        Blog
+        <span class="mdi mdi-arrow-right ml-4" aria-hidden="true" />
+      </NuxtLink>
     </div>
     
     <v-app-bar-nav-icon
@@ -89,6 +97,12 @@
             @click="sendEmail"
           >
             Email
+          </v-list-item-title>
+        </v-list-item>
+
+        <v-list-item to="/blog" class="custom-list-item">
+          <v-list-item-title class="text-brown">
+            Blog
           </v-list-item-title>
         </v-list-item>
       </v-list>
@@ -204,5 +218,9 @@ const sendEmail = () => {
   display: flex; 
   align-items: center; 
   justify-content: center;
+}
+
+.custom-blog-link {
+  width: auto;
 }
 </style>
