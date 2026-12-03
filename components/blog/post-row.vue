@@ -14,7 +14,7 @@
           :class="`category-${post.type}`"
           >{{ CATEGORIES[post.type].label }}</span
         >
-        <span class="info">{{ parts[0] }} · {{ post.readingTime }} 分鐘</span>
+        <span class="info">{{ parts[0] }}</span>
       </div>
       <!-- ponytail: 文章頁還沒做，標題先不加連結（連到不存在的頁面會讓靜態生成失敗） -->
       <h2 class="title font-weight-bold">{{ post.title }}</h2>

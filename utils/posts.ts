@@ -14,7 +14,6 @@ export interface Post {
   title: string
   summary: string
   tags: string[]
-  readingTime: number
 }
 
 /** 分類與年份同時生效（AND） */

@@ -47,7 +47,7 @@ export default defineNuxtConfig({
       }),
     ],
   },
-  modules: ['@nuxt/image-edge', '@nuxt/fonts'],
+  modules: ['@nuxt/image-edge', '@nuxt/fonts', '@nuxt/content'],
   routeRules: {
     '/**': { prerender: true }
   },

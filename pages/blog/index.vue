@@ -40,8 +40,38 @@
 import BlogHeader from "~/components/blog/blog-header.vue";
 import FolderTabs from "~/components/blog/folder-tabs.vue";
 import PostRow from "~/components/blog/post-row.vue";
-import { posts } from "~/data/posts";
-import { filterPosts, postYears, type FolderId } from "~/utils/posts";
+import {
+  CATEGORIES,
+  filterPosts,
+  postYears,
+  type FolderId,
+  type Post,
+} from "~/utils/posts";
+
+// 文章改從 Markdown 讀取
+const { data } = await useAsyncData("blog-posts", () =>
+  queryCollection("blog")
+    .select("path", "title", "date", "type", "tags", "summary")
+    .order("date", "DESC")
+    .all(),
+);
+
+// 欄位檢查:逐篇檢查 type、date、tags、summary
+const posts: Post[] = (data.value ?? []).map(({ path, ...rest }) => {
+  // Content 3.7 不會用 schema 擋錯，在這裡檢查；列表頁會讀全部文章，所以每篇都會檢查到
+  const bad = [
+    !(rest.type in CATEGORIES) && "type",
+    !/^\d{4}-\d{2}-\d{2}$/.test(rest.date) && "date",
+    !Array.isArray(rest.tags) && "tags",
+    !rest.summary && "summary",
+  ].filter(Boolean);
+  if (bad.length) {
+    const message = `content${path}.md 的欄位有誤：${bad.join("、")}（寫法見 doc/WRITING.md）`;
+    console.error(message); // 建置紀錄只會顯示 500，訊息要自己印出來
+    throw createError({ statusCode: 500, message, fatal: true });
+  }
+  return { ...rest, id: path.split("/").pop()! };
+});
 
 useHead({
   title: "所有文章｜Selina’s Blog",
@@ -56,13 +86,9 @@ useHead({
 const folder = ref<FolderId>("all");
 const year = ref("all");
 
-const lastYear = String(new Date().getFullYear() - 1);
 const years = [
   { id: "all", label: "全部年份" },
-  ...postYears(posts).map((id) => ({
-    id,
-    label: id === lastYear ? `${id}` : id,
-  })),
+  ...postYears(posts).map((id) => ({ id, label: id })),
 ];
 const visible = computed(() => filterPosts(posts, folder.value, year.value));
 </script>
