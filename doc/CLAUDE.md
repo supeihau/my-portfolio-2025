@@ -35,10 +35,10 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 - 樣式變數與分類 class：`assets/scss/app.scss`
 
 ## 程式規則
-- 元件檔名用 kebab-case（例如 `folder-tabs.vue`，template 裡寫 `<FolderTabs>`）。規劃中的元件：`blog-quote`、`blog-divider`、`blog-polaroid`、`blog-taped-photo`、`folder-tabs`、`keyword-sticker`、`next-step-card`、`share-buttons`、`post-row`。
+- 元件檔名用 kebab-case（例如 `folder-tabs.vue`，template 裡寫 `<FolderTabs>`）。規劃中的元件：`quote`、`divider`、`vertical-photo`、`horizontal-photo`、`folder-tabs`、`keyword-sticker`、`next-step-card`、`share-buttons`、`post-row`。
 - 在使用的地方明確 `import` 元件。`components/blog/` 的自動匯入名稱會多 `Blog` 前綴（例如 `BlogPostRow`）；名稱寫錯時建置不會失敗，只是畫面上不顯示。
 - SFC 區塊順序：`<template>` → `<script>` → `<style>`。目前套用在 `components/blog/`。
-- 文章內可以用的元件要註冊成 Nuxt Content 的 MDC 元件，讓 Markdown 裡能寫 `::blog-quote` 等。Nuxt Content 預設讀 `components/content/`，安裝時要設定讓它讀得到 `components/blog/` 的元件。
+- 文章內可以用的元件要註冊成 Nuxt Content 的 MDC 元件，讓 Markdown 裡能寫 `::quote` 等。寫作語法以 `doc/WRITING.md` 為準。Nuxt Content 預設讀 `components/content/`，安裝時要設定讓它讀得到 `components/blog/` 的元件。
 - 不寫測試。
 
 ## 樣式規則

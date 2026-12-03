@@ -1,0 +1,110 @@
+# 寫文章的方式
+
+> 狀態：語法已定案，還在實作中。內容系統和元件完成前，這些寫法還不會在畫面上生效。
+
+## 檔案位置
+
+- **文章**：放在 `content/blog/`，檔名只用英文小寫和 `-`，不加日期，例如 `product-judgement.md`。
+  - 網址就是檔名：`/blog/product-judgement`
+  - 檔名不能用 `tags`，這個路徑留給標籤頁。
+- **圖片**：放在 `public/images/blog/`，在文章中寫成 `/images/blog/檔名.jpg`。
+
+## 文章開頭的欄位
+
+```md
+---
+title: 沒有標準答案時，怎麼做出合理的產品判斷
+date: 2026-11-22
+type: talk
+tags: [產品判斷, 講座]
+summary: 用一句話寫下這篇最重要的收穫
+dictTerms: [mvp, user-interview]
+---
+```
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `title` | 是 | 文章大標 |
+| `date` | 是 | 格式 `YYYY-MM-DD` |
+| `type` | 是 | `murmur`（覺察室）、`dict`（軟體字典）、`talk`（聽講本） |
+| `tags` | 是 | 標籤，可以有多個 |
+| `summary` | 是 | 列表頁顯示的摘要 |
+| `dictTerms` | 否 | 相關的字典詞，目前不會顯示，先寫著之後會用到 |
+
+日期、大標、標籤和分享按鈕會依照這些欄位自動產生，內文不用寫。
+
+## 內文語法
+
+| 寫法 | 畫面 |
+|---|---|
+| `## 標題` | 焦糖橘的段落標題 |
+| `### 小標` | 可可棕的小標 |
+| 一般段落 | 內文 |
+| `> 文字` | 螢光筆 Quote，顏色跟著文章分類 |
+| `---`（前後各空一行） | 手繪波浪線 |
+| `::divider{variant="dotted"}` | 點點線 |
+| `::divider{variant="short"}` | 短波浪 |
+| `::vertical-photo` | 拍立得（直式 3:4） |
+| `::horizontal-photo` | 雙膠帶照片（橫式 16:9） |
+| `![說明](/images/blog/a.jpg)` | 沒有裝飾的普通圖片 |
+
+`::` 開頭的元件，下一行都要再寫一個 `::` 結尾。
+
+### Quote
+
+一般寫法：
+
+```md
+> 影響力並不是指實際的推動產品，只要有提供決策更好的產品判斷方向，也可稱為影響力展現的一部分。
+```
+
+想換成別的顏色時：
+
+```md
+::quote{color="mustard"}
+影響力並不是指實際的推動產品。
+::
+```
+
+### 照片
+
+```md
+::vertical-photo{src="/images/blog/a.jpg" alt="講台上的投影片" caption="講座現場"}
+::
+
+::horizontal-photo{src="/images/blog/b.jpg" alt="白板上的流程圖" caption="小組討論"}
+::
+```
+
+- `alt`：描述照片內容，讓看不到圖片的讀者也知道照片在拍什麼。沒寫時會用 `caption` 代替。
+- `caption`：照片下方的手寫說明文字。
+
+## 完整範本
+
+```md
+---
+title: 文章標題
+date: 2026-12-03
+type: talk
+tags: [標籤一, 標籤二]
+summary: 一句話摘要
+---
+
+## 第一個段落標題
+
+內文段落。
+
+> 想特別強調的一句話。
+
+---
+
+::vertical-photo{src="/images/blog/a.jpg" alt="照片內容" caption="照片說明"}
+::
+
+### 小標
+
+內文段落。
+
+::horizontal-photo{src="/images/blog/b.jpg" alt="照片內容" caption="照片說明"}
+::
+```

@@ -202,7 +202,6 @@ date: 2026-11-22
 type: talk            # murmur | dict | talk
 tags: [產品判斷, 講座]
 summary: 一句話摘要（給列表摘要、meta description、GEO 用）
-readingTime: 6        # 可自動計算
 dictTerms: [product-judgement, mvp, user-interview]   # 這篇出現的字典詞 slug
 cover: /images/xxx.jpg
 nextSteps:
@@ -224,6 +223,7 @@ definition: 一句話定義（放在文章最前面，也用於 DefinedTerm 結�
 related: [seo]
 ```
 
+- 實際寫作的欄位與內文語法以 `doc/WRITING.md` 為準（**專案決定**：不顯示閱讀時間；`nextSteps` 和字典欄位延後）。
 - 「我的下一步」的打勾狀態由作者改 frontmatter 的 `done`，不是讀者操作（部落格是靜態網站）。
 - 「一年前」：年份篩選＝依 `date` 年份過濾。
 
