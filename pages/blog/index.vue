@@ -73,15 +73,7 @@ const posts: Post[] = (data.value ?? []).map(({ path, ...rest }) => {
   return { ...rest, id: path.split("/").pop()! };
 });
 
-useHead({
-  title: "所有文章｜Selina’s Blog",
-  link: [
-    {
-      rel: "stylesheet",
-      href: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap",
-    },
-  ],
-});
+useHead({ title: "所有文章｜Selina’s Blog" });
 
 const folder = ref<FolderId>("all");
 const year = ref("all");

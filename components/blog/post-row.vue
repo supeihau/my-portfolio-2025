@@ -1,5 +1,5 @@
 <template>
-  <article class="row d-flex ga-4 ga-sm-8 py-7">
+  <article class="row position-relative d-flex ga-4 ga-sm-8 py-7">
     <time
       class="date d-flex flex-column flex-0-0 font-weight-bold"
       :datetime="post.date"
@@ -16,8 +16,13 @@
         >
         <span class="info">{{ parts[0] }}</span>
       </div>
-      <!-- ponytail: 文章頁還沒做，標題先不加連結（連到不存在的頁面會讓靜態生成失敗） -->
-      <h2 class="title font-weight-bold">{{ post.title }}</h2>
+      <h2 class="title font-weight-bold">
+        <NuxtLink
+          :to="`/blog/${post.id}`"
+          class="title-link text-brown text-decoration-none"
+          >{{ post.title }}</NuxtLink
+        >
+      </h2>
       <p class="summary">{{ post.summary }}</p>
       <ul class="tags d-flex flex-wrap ga-2" aria-label="標籤">
         <li
@@ -68,6 +73,15 @@ const parts = computed(() => props.post.date.split("-"));
 .title {
   font-size: 26px;
   line-height: 1.4;
+}
+/* 標題連結的點擊範圍撐滿整列；連結文字仍是標題，螢幕報讀器不會把整列內容念成連結 */
+.title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.row:hover .title-link {
+  color: var(--color-accent-hover) !important; /* 蓋過 text-brown 的 !important */
 }
 .summary {
   margin-top: 10px;

@@ -55,6 +55,10 @@ export default defineNuxtConfig({
     githubToken: process.env.VITE_GITHUB_TOKEN,
     public: {}
   },
-  nitro: { preset: 'vercel' }
+  nitro: {
+    preset: 'vercel',
+    // 從首頁和列表頁出發，順著連結找出要產生的頁面（列表頁 → 各篇文章）
+    prerender: { crawlLinks: true, routes: ['/', '/blog'] },
+  }
   
 })

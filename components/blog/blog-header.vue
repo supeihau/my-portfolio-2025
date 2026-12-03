@@ -5,9 +5,9 @@
       aria-label="主選單"
     >
       <NuxtLink
-        to="/"
+        :to="backTo"
         class="back d-flex align-center justify-center text-brown"
-        aria-label="回到作品集"
+        :aria-label="backLabel"
       >
         <svg
           width="22"
@@ -32,8 +32,28 @@
   </header>
 </template>
 
+<script setup lang="ts">
+// 列表頁返回作品集，文章頁返回列表
+withDefaults(defineProps<{ backTo?: string; backLabel?: string }>(), {
+  backTo: "/",
+  backLabel: "回到作品集",
+});
+
+// 部落格每頁都有這個 header，字體跟著它載入，不用每頁各寫一次
+useHead({
+  link: [
+    {
+      rel: "stylesheet",
+      href: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap",
+    },
+  ],
+});
+</script>
+
 <style scoped>
 .header {
+  position: relative; /* 文章頁的格子紙封面會往上疊 28px，header 要在它上面 */
+  z-index: 2;
   background: var(--color-mustard);
   border-radius: 0 0 28px 28px;
 }
