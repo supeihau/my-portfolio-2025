@@ -34,6 +34,7 @@ const { data } = await useAsyncData(`blog-${id}`, () =>
 if (!data.value)
   throw createError({ statusCode: 404, statusMessage: "找不到這篇文章", fatal: true });
 const post = data.value;
+provide("postType", post.type); // Quote 依文章分類決定螢光筆顏色
 
 useHead({ title: `${post.title}｜Selina’s Blog` });
 

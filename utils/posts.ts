@@ -28,3 +28,14 @@ export function filterPosts(posts: Post[], folder: FolderId, year: string): Post
 export function postYears(posts: Post[]): string[] {
   return [...new Set(posts.map(p => p.date.slice(0, 4)))].sort().reverse()
 }
+
+/** 照片的替代文字：沒寫 alt 用 caption（只有直式照片有）；都沒有就讓建置失敗 */
+export function photoAlt({ src, alt, caption }: { src: string; alt?: string; caption?: string }): string {
+  const text = alt || caption
+  if (!text) {
+    const message = `照片 ${src} 缺少 alt（寫法見 doc/WRITING.md）`
+    console.error(message) // 建置紀錄只會顯示 500，訊息要自己印出來
+    throw createError({ statusCode: 500, message, fatal: true })
+  }
+  return text
+}

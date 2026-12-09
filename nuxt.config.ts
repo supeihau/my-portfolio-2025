@@ -48,6 +48,15 @@ export default defineNuxtConfig({
     ],
   },
   modules: ['@nuxt/image-edge', '@nuxt/fonts', '@nuxt/content'],
+  components: [
+    // 部落格元件設成全域、不加 Blog 前綴，Markdown 才能用 ::quote、::vertical-photo 等名稱
+    { path: '~/components/blog', pathPrefix: false, global: true },
+    '~/components',
+  ],
+  content: {
+    // Markdown 的 > 和 --- 改用部落格元件顯示
+    renderer: { alias: { blockquote: 'Quote', hr: 'Divider' } },
+  },
   routeRules: {
     '/**': { prerender: true }
   },

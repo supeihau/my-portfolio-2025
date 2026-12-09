@@ -1,6 +1,6 @@
 # 寫文章的方式
 
-> 狀態：語法已定案，還在實作中。內容系統和元件完成前，這些寫法還不會在畫面上生效。
+> 狀態：內文語法都已經可以用。分享按鈕還在製作中。
 
 ## 檔案位置
 
@@ -50,7 +50,7 @@ dictTerms: [mvp, user-interview]
 
 `::` 開頭的元件，下一行都要再寫一個 `::` 結尾。
 
-內文要顯示中括號時，前面加 `\`，例如 `\[註\]`。直接寫 `[註]` 的話，中括號會被當成語法吃掉，只剩「註」。文章開頭的欄位（例如 `summary`）不受影響。
+內文要顯示中括號時，前面加 `\`，例如 `\[註\]`。直接寫 `[註]` 的話，中括號會被當成語法吃掉，只剩「註」。文章開頭的欄位（例如 `summary`）和 `{}` 裡的屬性（例如 `caption="[說明]"`）不受影響，直接寫就好。
 
 ### Quote
 
@@ -60,7 +60,7 @@ dictTerms: [mvp, user-interview]
 > 影響力並不是指實際的推動產品，只要有提供決策更好的產品判斷方向，也可稱為影響力展現的一部分。
 ```
 
-想換成別的顏色時：
+想換成別的顏色時，`color` 可以寫 `mustard`（芥末黃）、`dict`（淺橄欖）、`murmur`（陶土粉）：
 
 ```md
 ::quote{color="mustard"}
@@ -74,12 +74,12 @@ dictTerms: [mvp, user-interview]
 ::vertical-photo{src="/images/blog/a.jpg" alt="講台上的投影片" caption="講座現場"}
 ::
 
-::horizontal-photo{src="/images/blog/b.jpg" alt="白板上的流程圖" caption="小組討論"}
+::horizontal-photo{src="/images/blog/b.jpg" alt="白板上的流程圖"}
 ::
 ```
 
-- `alt`：描述照片內容，讓看不到圖片的讀者也知道照片在拍什麼。沒寫時會用 `caption` 代替。
-- `caption`：照片下方的手寫說明文字。
+- `alt`：描述照片內容，讓看不到圖片的讀者也知道照片在拍什麼。橫式照片一定要寫；直式照片沒寫時會用 `caption` 代替。
+- `caption`：拍立得下方的手寫說明文字，只有直式照片有。
 
 ## 完整範本
 
@@ -107,6 +107,6 @@ summary: 一句話摘要
 
 內文段落。
 
-::horizontal-photo{src="/images/blog/b.jpg" alt="照片內容" caption="照片說明"}
+::horizontal-photo{src="/images/blog/b.jpg" alt="照片內容"}
 ::
 ```
