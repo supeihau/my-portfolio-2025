@@ -1,7 +1,7 @@
 export const CATEGORIES = {
   murmur: { label: '覺察室' },
   dict: { label: '軟體字典' },
-  talk: { label: '聽講本' },
+  talk: { label: '講座小本本' },
 } as const
 
 export type PostType = keyof typeof CATEGORIES

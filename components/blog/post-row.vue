@@ -8,7 +8,7 @@
       <span>{{ parts[2] }}</span>
     </time>
     <div class="main flex-1-1-0">
-      <div class="meta d-flex flex-wrap align-center mb-2">
+      <div class="meta d-flex flex-wrap align-center mb-3">
         <span
           class="category font-weight-bold"
           :class="`category-${post.type}`"
@@ -84,13 +84,13 @@ const parts = computed(() => props.post.date.split("-"));
   color: var(--color-accent-hover) !important; /* 蓋過 text-brown 的 !important */
 }
 .summary {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 16px;
   line-height: 1.75;
   color: var(--color-ink-soft);
 }
 .tags {
-  margin-top: 14px;
+  margin-top: 8px;
   list-style: none;
 }
 .tags li {

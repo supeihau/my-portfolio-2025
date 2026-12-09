@@ -13,7 +13,7 @@
 - **不是**生活小帳，是成長紀錄：自我覺察、軟體名詞、講座筆記。
 - 核心需求：
   1. **像字典一樣查關鍵字**：找回自己學過什麼。
-  2. **三種文章類型**：覺察室、軟體字典、聽講本。
+  2. **三種文章類型**：覺察室、軟體字典、講座小本本。
   3. **SEO / GEO 練習**。
   4. **有自信地分享**：分享卡、社群分享。
   5. **回顧**：看一年前的自己在想什麼。
@@ -35,7 +35,7 @@
 | `--color-bg-paper` | `--main-light-yellow` |
 | `--color-surface` | `--white` |
 | `--color-olive` | `--main-green` |
-| `--color-talk`（聽講本） | `--main-yellow` |
+| `--color-talk`（講座小本本） | `--main-yellow` |
 
 已新增：`--color-mustard`、`--color-ink-soft`、`--color-ink-muted`、`--color-divider`、`--color-murmur`、`--color-dict`、`--color-grid-line`（列表頁格子紋 `rgba(188,87,23,.07)`）、`--shadow-folder`。其他沒有對應的顏色，做到相關畫面時再新增。引用既有變數代表修改作品集顏色時，部落格會一起改變。
 
@@ -62,7 +62,7 @@
 |---|---|
 | 覺察室 murmur | `#E9C4B0` 陶土粉 |
 | 軟體字典 dict | `#CFCB9A` 淺橄欖 |
-| 聽講本 talk | `#F5B85D` 杏黃 |
+| 講座小本本 talk | `#F5B85D` 杏黃 |
 | 全部 | `#DFB390` 奶茶 |
 
 > 無障礙：Header 底色是芥末黃，上面的文字用 `--color-ink`，不要用白字（對比不足）。
@@ -114,7 +114,7 @@
 1. **Header**：芥末黃橫條，圓下緣，返回箭頭（44×44px）＋「Selina's Blog」（24px / 700），深色字。元件是 `components/blog/blog-header.vue`。
    - **專案決定**：不沿用首頁導覽列。列表頁的返回箭頭回作品集首頁 `/`，「Selina's Blog」連到 `/blog`。左右 padding 和列表內容一致。
 2. **標題列**：左邊「所有文章」H1，右邊搜尋框（白底、2px 可可棕外框、圓角 14px，placeholder「搜尋標題、關鍵字…」）。
-3. **資料夾分類**：4 個資料夾（全部、覺察室、軟體字典、聽講本），grid `repeat(auto-fill, minmax(220px, 1fr))`。
+3. **資料夾分類**：4 個資料夾（全部、覺察室、軟體字典、講座小本本），grid `repeat(auto-fill, minmax(220px, 1fr))`。
    - 每個資料夾＝耳朵（寬 42%、高 30px）＋本體（高 150px），左下角寫分類名稱（22px / 700）和「N 篇」。
    - 未選：分類色；選中：焦糖橘底、白字、陰影 `0 10px 20px rgba(188,87,23,.25)`。
 4. **年份篩選**（回顧功能）：手寫字「翻回去看看 →」加 pill 按鈕「全部年份 / 2026 / 2025 · 一年前」。選中：可可棕底、白字。
@@ -153,7 +153,7 @@
 - 粗體 20px，line-height 2。
 - 螢光筆畫在字的下半部：`background: linear-gradient(transparent 52%, <色> 52%, <色> 92%, transparent 92%)`
 - **換行時每一行都要畫**：`box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 6px`
-- 顏色依文章分類：聽講本用芥末黃 `#EDB459`、軟體字典用 `#CFCB9A`、覺察室用 `#E9C4B0`。
+- 顏色依文章分類：講座小本本用芥末黃 `#EDB459`、軟體字典用 `#CFCB9A`、覺察室用 `#E9C4B0`。
 
 ### 4.2 分隔線
 - 主要：手繪波浪線 SVG，焦糖橘、stroke 2px、寬 100%（`preserveAspectRatio="none"`）。

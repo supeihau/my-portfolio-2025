@@ -91,6 +91,9 @@ const shortDate = post.date.slice(2).replaceAll("-", "/");
 }
 
 /* 以下是 Markdown 內文的樣式（Vuetify 會清掉預設間距，要自己補） */
+.body {
+  margin-top: 32px;
+}
 .body :deep(h2) {
   margin: 48px 0 18px;
   font-size: 22px;

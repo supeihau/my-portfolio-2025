@@ -21,7 +21,7 @@ const name = computed(() =>
 
 <style scoped>
 .quote {
-  margin: 32px 0;
+  margin: 24px 0;
   font-size: 20px;
   line-height: 2;
 }

@@ -26,7 +26,7 @@ dictTerms: [mvp, user-interview]
 |---|---|---|
 | `title` | 是 | 文章大標 |
 | `date` | 是 | 格式 `YYYY-MM-DD` |
-| `type` | 是 | `murmur`（覺察室）、`dict`（軟體字典）、`talk`（聽講本） |
+| `type` | 是 | `murmur`（覺察室）、`dict`（軟體字典）、`talk`（講座小本本） |
 | `tags` | 是 | 標籤，可以有多個 |
 | `summary` | 是 | 列表頁顯示的摘要 |
 | `dictTerms` | 否 | 相關的字典詞，目前不會顯示，先寫著之後會用到 |
