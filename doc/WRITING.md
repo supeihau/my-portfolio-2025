@@ -83,6 +83,8 @@ dictTerms: [mvp, user-interview]
 
 ## 完整範本
 
+可以直接複製 `content/blog/_template.md` 改名後編輯。`_` 開頭的檔案不會變成文章，所以複製後的檔名不要以 `_` 開頭。
+
 ```md
 ---
 title: 文章標題

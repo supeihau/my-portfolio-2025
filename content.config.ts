@@ -10,7 +10,8 @@ export default defineContentConfig({
   collections: {
     blog: defineCollection({
       type: 'page',
-      source: 'blog/*.md',
+      // _ 開頭的檔案（例如 _template.md 範本）不會變成文章
+      source: { include: 'blog/*.md', exclude: ['blog/_*.md'] },
       schema: z.object({
         date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date 格式要是 YYYY-MM-DD'),
         type: z.enum(['murmur', 'dict', 'talk']),
