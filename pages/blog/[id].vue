@@ -7,16 +7,19 @@
       <article class="article">
         <time class="date d-block" :datetime="post.date">{{ shortDate }}</time>
         <h1 class="heading font-weight-bold">{{ post.title }}</h1>
-        <!-- ponytail: 標籤頁還沒做，先只顯示文字 -->
-        <ul class="tags d-flex flex-wrap" aria-label="標籤">
-          <li
-            v-for="tag in post.tags"
-            :key="tag"
-            class="tag rounded-pill bg-white text-brown"
-          >
-            # {{ tag }}
-          </li>
-        </ul>
+        <div class="meta d-flex flex-wrap align-center justify-space-between">
+          <!-- ponytail: 標籤頁還沒做，先只顯示文字 -->
+          <ul class="tags d-flex flex-wrap" aria-label="標籤">
+            <li
+              v-for="tag in post.tags"
+              :key="tag"
+              class="tag rounded-pill bg-white text-brown"
+            >
+              # {{ tag }}
+            </li>
+          </ul>
+          <ShareButtons :title="post.title" />
+        </div>
 
         <ContentRenderer :value="post" class="body" />
       </article>
@@ -26,6 +29,7 @@
 
 <script setup lang="ts">
 import BlogHeader from "~/components/blog/blog-header.vue";
+import ShareButtons from "~/components/blog/share-buttons.vue";
 
 const id = useRoute().params.id as string;
 const { data } = await useAsyncData(`blog-${id}`, () =>
@@ -73,8 +77,11 @@ const shortDate = post.date.slice(2).replaceAll("-", "/");
   font-size: 34px;
   line-height: 1.4;
 }
-.tags {
+.meta {
   margin-top: 16px;
+  gap: 16px;
+}
+.tags {
   gap: 10px;
   list-style: none;
 }
