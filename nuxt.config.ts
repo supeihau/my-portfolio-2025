@@ -67,7 +67,8 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'vercel',
     // 從首頁和列表頁出發，順著連結找出要產生的頁面（列表頁 → 各篇文章）
-    prerender: { crawlLinks: true, routes: ['/', '/blog'] },
+    // /_vercel/image 是 Vercel 執行時才有的圖片網址，不能預先產生，爬到要略過
+    prerender: { crawlLinks: true, routes: ['/', '/blog'], ignore: ['/_vercel'] },
   }
   
 })
