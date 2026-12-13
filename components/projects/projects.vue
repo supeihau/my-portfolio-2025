@@ -65,7 +65,7 @@ const projects = ref([
     picture: 'images/project/ithome.png',
     keyPoint:['UIUX 與響應式內容設計', 'Nuxt 3 專案建構 + Vuetify 運用', '元件模組化管理', '第三方 API 串接（Gmail / Github Api）', '部署上線（Vercel / GitHub Pages / Netlify）', 'SEO 設定與網站優化'],
     designConceptUrl: 'https://ithelp.ithome.com.tw/users/20178581/ironman/8757?page=1',
-    productUrl: 'https://my-portfolio-2025-mauve-zeta.vercel.app/',
+    productUrl: 'https://www.selina-dev.me/',
   },
   {
     title: '彰師小生物 - 學期預排課表',
