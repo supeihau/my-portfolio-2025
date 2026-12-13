@@ -17,7 +17,7 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 - 優先順序：SPEC 標明「專案決定」的項目 > 設計稿數值 > SPEC 其他內容。
 
 ## 目前進度
-- **已完成**：`/blog` 的 Header（`blog-header.vue`）、資料夾分類、年份篩選、文章列、空狀態。文章頁 `pages/blog/[id].vue`：Header（返回列表）、格子紙封面、日期、大標、標籤（純文字）、內文樣式。內文元件：`quote`、`divider`、`vertical-photo`、`horizontal-photo`。分享按鈕 `share-buttons.vue`（目前只開放複製連結，Threads、LinkedIn 按鈕在檔案中註解保留；網址在點擊時從瀏覽器取得）。
+- **已完成**：`/blog` 的 Header（`blog-header.vue`）、資料夾分類、年份篩選、文章列、空狀態。文章頁 `pages/blog/[id].vue`：Header（返回列表）、格子紙封面、日期、大標、標籤（純文字）、內文樣式。內文元件：`quote`、`divider`、`vertical-photo`、`horizontal-photo`、`practice`（實際練習活頁紙）。分享按鈕 `share-buttons.vue`（目前只開放複製連結，Threads、LinkedIn 按鈕在檔案中註解保留；網址在點擊時從瀏覽器取得）。
 - **靜態生成**：`nuxt.config.ts` 開啟連結爬取，從 `/`、`/blog` 順著連結產生每篇文章頁。文章沒有出現在列表上就不會被產生。
 - **文章來源**：Nuxt Content 讀 `content/blog/*.md`，範例文章已刪除，新文章從 `content/blog/_template.md` 複製（`_` 開頭的檔案不會變成文章）。
 - **Nuxt Content 固定 3.7.1**：3.8.2 以後要求 Nuxt 3.19 以上（專案是 3.17.7）；3.8.0 的依賴套件已下架。升級 Nuxt 後才能升級 Content。3.7.1 不會用 `content.config.ts` 的 schema 擋錯，欄位檢查寫在 `pages/blog/index.vue`。

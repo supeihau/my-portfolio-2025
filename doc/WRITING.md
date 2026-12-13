@@ -46,6 +46,7 @@ dictTerms: [mvp, user-interview]
 | `::divider{variant="short"}` | 短波浪 |
 | `::vertical-photo` | 拍立得（直式 3:4） |
 | `::horizontal-photo` | 雙膠帶照片（橫式 16:9） |
+| `::practice` | 實際練習（活頁紙） |
 | `![說明](/images/blog/a.jpg)` | 沒有裝飾的普通圖片 |
 
 `::` 開頭的元件，下一行都要再寫一個 `::` 結尾。
@@ -80,6 +81,18 @@ dictTerms: [mvp, user-interview]
 
 - `alt`：描述照片內容，讓看不到圖片的讀者也知道照片在拍什麼。橫式照片一定要寫；直式照片沒寫時會用 `caption` 代替。
 - `caption`：拍立得下方的手寫說明文字，只有直式照片有。
+
+### 實際練習
+
+活頁紙。裡面可以寫一般 Markdown，例如清單、編號清單、粗體、縮排的子清單：
+
+```md
+::practice
+- 這週要練習的事
+- 這個月要練習的事
+- 想持續練習的習慣
+::
+```
 
 ## 完整範本
 
