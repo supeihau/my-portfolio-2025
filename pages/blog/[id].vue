@@ -40,7 +40,20 @@ if (!data.value)
 const post = data.value;
 provide("postType", post.type); // Quote 依文章分類決定螢光筆顏色
 
-useHead({ title: `${post.title}｜Selina’s Blog` });
+// 每篇文章自己的 SEO 資訊，蓋過 nuxt.config.ts 裡作品集首頁的設定
+const url = `https://www.selina-dev.me/blog/${id}`;
+useHead({
+  title: `${post.title}｜Selina’s Blog`,
+  link: [{ rel: "canonical", href: url }],
+});
+useSeoMeta({
+  description: post.summary,
+  ogTitle: post.title,
+  ogDescription: post.summary,
+  ogType: "article",
+  ogUrl: url,
+  articlePublishedTime: post.date,
+});
 
 // 2026-11-22 → 26/11/22
 const shortDate = post.date.slice(2).replaceAll("-", "/");
@@ -115,6 +128,10 @@ const shortDate = post.date.slice(2).replaceAll("-", "/");
 .body :deep(ul),
 .body :deep(ol) {
   padding-left: 1.5em;
+}
+/* md 檔裡的換行照樣顯示（一般 Markdown 會把單一換行併成同一行） */
+.body :deep(p) {
+  white-space: pre-line;
 }
 .body :deep(a) {
   color: var(--main-orange);

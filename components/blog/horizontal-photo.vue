@@ -1,6 +1,6 @@
 <template>
   <figure class="photo-wrap position-relative">
-    <img :src="src" :alt="altText" class="photo d-block w-100" />
+    <img :src="src" :alt="altText" class="photo d-block w-100" loading="lazy" />
     <div class="tape tape-top" aria-hidden="true" />
     <div class="tape tape-bottom" aria-hidden="true" />
   </figure>
@@ -16,7 +16,7 @@ const altText = photoAlt(props);
 
 <style scoped>
 .photo-wrap {
-  width: 460px;
+  width: 560px;
   max-width: calc(100% - 32px); /* 留空間給超出照片的膠帶 */
   margin: 56px 0 48px 16px;
 }

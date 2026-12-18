@@ -1,7 +1,7 @@
 <template>
   <figure class="polaroid position-relative bg-white">
     <div class="tape" aria-hidden="true" />
-    <img :src="src" :alt="altText" class="photo d-block w-100" />
+    <img :src="src" :alt="altText" class="photo d-block w-100" loading="lazy" />
     <figcaption v-if="caption" class="caption text-center">
       {{ caption }}
     </figcaption>
