@@ -1,5 +1,5 @@
 ---
-title: WebConf Taiwan 2026
+title: WebConf Taiwan 2026 心得：AI 時代，(我)還剩下什麼價值？
 date: 2026-12-17
 type: talk
 tags: [講座, Web Conference, AI]
