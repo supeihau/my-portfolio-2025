@@ -246,7 +246,7 @@ related: [seo]
 
 ## 7. 響應式與無障礙
 
-- 手機寬度：資料夾 grid 自動變 2 欄或 1 欄；標籤列與分享 icon 換行；搜尋框滿版。
+- 手機寬度：資料夾固定 2 欄（**專案決定**：小於 600px 時間距 16px、本體內距 16px）；標籤列與分享 icon 換行；搜尋框滿版。
 - 文字對比 ≥ 4.5:1。
 - icon 按鈕要有 `aria-label`；裝飾性 SVG、紙膠帶加 `aria-hidden="true"`。
 - 尊重 `prefers-reduced-motion`。

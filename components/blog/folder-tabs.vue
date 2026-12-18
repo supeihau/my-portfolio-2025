@@ -1,5 +1,5 @@
 <template>
-  <div class="folders mt-9 ga-7" role="group" aria-label="依分類篩選">
+  <div class="folders mt-9" role="group" aria-label="依分類篩選">
     <button
       v-for="f in folders"
       :key="f.id"
@@ -46,6 +46,7 @@ const count = (id: FolderId) => filterPosts(props.posts, id, "all").length;
 .folders {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 28px;
 }
 .folder {
   font-family: inherit;
@@ -74,5 +75,15 @@ const count = (id: FolderId) => filterPosts(props.posts, id, "all").length;
 }
 .folder[aria-pressed="true"] .body {
   box-shadow: var(--shadow-folder);
+}
+/* 手機固定兩個一排；間距和內距縮小，360px 以上分類名稱才不會折行 */
+@media (max-width: 599px) {
+  .folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .body {
+    padding: 16px;
+  }
 }
 </style>
