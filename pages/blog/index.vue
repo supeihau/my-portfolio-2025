@@ -2,7 +2,7 @@
   <div class="blog bg-light-yellow text-brown">
     <BlogHeader />
 
-    <main class="container pt-12 px-7 px-md-12 custom-px-lg">
+    <main class="container pt-8 px-7 px-md-12 custom-px-lg">
       <h1 class="heading font-weight-bold">所有文章</h1>
 
       <FolderTabs v-model="folder" :posts="posts" />
@@ -100,7 +100,7 @@ const visible = computed(() => filterPosts(posts, folder.value, year.value));
   padding-bottom: 72px;
 }
 .heading {
-  font-size: 36px;
+  font-size: 32px;
 }
 .years {
   gap: 10px;

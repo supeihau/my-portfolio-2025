@@ -87,7 +87,7 @@ const shortDate = post.date.slice(2).replaceAll("-", "/");
 }
 .heading {
   margin-top: 10px;
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1.4;
 }
 .meta {
