@@ -96,6 +96,7 @@ const parts = computed(() => props.post.date.split("-"));
 .tags li {
   padding: 6px 14px;
   font-size: 14px;
+  line-height: 20px;
 }
 @media (max-width: 599.98px) {
   .date {

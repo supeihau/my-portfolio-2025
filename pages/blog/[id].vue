@@ -101,6 +101,7 @@ const shortDate = post.date.slice(2).replaceAll("-", "/");
 .tag {
   padding: 6px 14px;
   font-size: 14px;
+  line-height: 20px;
 }
 
 /* 以下是 Markdown 內文的樣式（Vuetify 會清掉預設間距，要自己補） */
