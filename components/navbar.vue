@@ -57,57 +57,58 @@
     <v-app-bar-nav-icon
       v-if="!isDesktop && navBg"
       variant="text"
+      aria-label="開啟選單"
       color="white"
       @click.stop="drawer = !drawer"
     ></v-app-bar-nav-icon>
-
-    <v-navigation-drawer
-      v-model="drawer"
-      location="left"
-      temporary
-      aria-label="Main menu"
-    >
-      <v-list class="bg-light-yellow custom-menu">
-        <v-list-item
-          v-for="(item, i) in state.items"
-          :key="i"
-          :value="i"
-          class="custom-list-item"
-        >
-          <v-list-item-title 
-            class="text-brown" 
-            @click="scrollTo(item.targetId)"
-          >
-            {{ item.title }}
-          </v-list-item-title>
-        </v-list-item>
-
-        <v-list-item class="custom-list-item">
-          <v-list-item-title 
-            class="text-brown" 
-            @click="openGitHub"
-          >
-            Github
-          </v-list-item-title>
-        </v-list-item>
-
-        <v-list-item class="custom-list-item">
-          <v-list-item-title 
-            class="text-brown" 
-            @click="sendEmail"
-          >
-            Email
-          </v-list-item-title>
-        </v-list-item>
-
-        <v-list-item to="/blog" class="custom-list-item">
-          <v-list-item-title class="text-brown">
-            Blog
-          </v-list-item-title>
-        </v-list-item>
-      </v-list>
-    </v-navigation-drawer>
   </v-app-bar>
+
+  <v-navigation-drawer
+    v-model="drawer"
+    location="left"
+    temporary
+    aria-label="Main menu"
+  >
+    <v-list class="bg-light-yellow custom-menu">
+      <v-list-item
+        v-for="(item, i) in state.items"
+        :key="i"
+        :value="i"
+        class="custom-list-item"
+      >
+        <v-list-item-title 
+          class="text-brown" 
+          @click="scrollTo(item.targetId)"
+        >
+          {{ item.title }}
+        </v-list-item-title>
+      </v-list-item>
+
+      <v-list-item class="custom-list-item">
+        <v-list-item-title 
+          class="text-brown" 
+          @click="openGitHub"
+        >
+          Github
+        </v-list-item-title>
+      </v-list-item>
+
+      <v-list-item class="custom-list-item">
+        <v-list-item-title 
+          class="text-brown" 
+          @click="sendEmail"
+        >
+          Email
+        </v-list-item-title>
+      </v-list-item>
+
+      <v-list-item to="/blog" class="custom-list-item">
+        <v-list-item-title class="text-brown">
+          Blog
+        </v-list-item-title>
+      </v-list-item>
+    </v-list>
+  </v-navigation-drawer>
 </template>
 
 <script setup>
@@ -182,10 +183,8 @@ const sendEmail = () => {
   }
 }
 
-:deep(.custom-menu) {
-  min-height: calc(100vh - 64px);
-  position: fixed;
-  z-index: 1000;
+.custom-menu {
+  min-height: 100%;
   border-radius: 0;
   padding-top: 0px;
   padding-bottom: 0px;
