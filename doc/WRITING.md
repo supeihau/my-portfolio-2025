@@ -41,6 +41,7 @@ dictTerms: [mvp, user-interview]
 | `### 小標` | 可可棕的小標 |
 | 一般段落 | 內文。直接換行會照樣換行，空一行才是新段落（段落之間有間距） |
 | `> 文字` | 螢光筆 Quote，顏色跟著文章分類 |
+| ` :highlight[文字]` | 句子中間的螢光筆粗體（前面要空一格） |
 | `---`（前後各空一行） | 手繪波浪線 |
 | `::divider{variant="dotted"}` | 點點線 |
 | `::divider{variant="short"}` | 短波浪 |
@@ -68,6 +69,14 @@ dictTerms: [mvp, user-interview]
 影響力並不是指實際的推動產品。
 ::
 ```
+
+只想畫句子中間的一段時，用 `:highlight[文字]`，`color` 寫法一樣，可以省略：
+
+```md
+當出現負面的反饋時， :highlight[更可以去推論「發生什麼事」]{color="mustard"}，拍拍小時候的我！
+```
+
+`:highlight` 前面一定要有一個半形空格，直接接在「，」後面不會生效，畫面上會出現 `:highlight` 字樣。
 
 ### 照片
 

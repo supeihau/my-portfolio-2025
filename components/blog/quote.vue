@@ -1,48 +1,21 @@
 <template>
-  <blockquote class="quote font-weight-bold">
+  <blockquote class="quote">
     <!-- unwrap="p"：Markdown 會把引言包成段落，拆掉後螢光筆才能逐行畫 -->
-    <span class="hl" :class="`hl-${name}`"><MDCSlot unwrap="p" /></span>
+    <Highlight :color="color"><MDCSlot unwrap="p" /></Highlight>
   </blockquote>
 </template>
 
 <script setup lang="ts">
-import type { PostType } from "~/utils/posts";
+import Highlight from "~/components/blog/highlight.vue";
 
-// Markdown 的 > 和 ::quote 都會用這個元件；顏色預設跟文章分類，可用 color 指定
-const props = defineProps<{ color?: string }>();
-const BY_TYPE = { talk: "mustard", dict: "dict", murmur: "murmur" } as const;
-const type = inject<PostType>("postType", "talk");
-const name = computed(() =>
-  Object.values(BY_TYPE).includes(props.color as never)
-    ? props.color
-    : BY_TYPE[type],
-);
+// Markdown 的 > 和 ::quote 都會用這個元件；顏色和螢光筆樣式在 highlight.vue
+defineProps<{ color?: string }>();
 </script>
 
 <style scoped>
+/* 和文章段落同字級、行高、間距（pages/blog/[id].vue 的 .body p），只多粗體和螢光筆 */
 .quote {
-  margin: 24px 0;
-  font-size: 20px;
-  line-height: 2;
-}
-.hl {
-  padding: 0 6px;
-  background: linear-gradient(
-    transparent 52%,
-    var(--hl) 52%,
-    var(--hl) 92%,
-    transparent 92%
-  );
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone; /* 換行時每一行都畫 */
-}
-.hl-mustard {
-  --hl: var(--color-mustard);
-}
-.hl-dict {
-  --hl: var(--color-dict);
-}
-.hl-murmur {
-  --hl: var(--color-murmur);
-}
-</style>
+  margin: 0 0 22px;
+  font-size: 17px;
+  line-height: 1.9;
+}</style>
