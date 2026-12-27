@@ -17,12 +17,14 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 - 優先順序：SPEC 標明「專案決定」的項目 > 設計稿數值 > SPEC 其他內容。
 
 ## 目前進度
-- **已完成**：`/blog` 的 Header（`blog-header.vue`）、資料夾分類、年份篩選、文章列、空狀態。文章頁 `pages/blog/[id].vue`：Header（返回列表）、格子紙封面、日期、大標、標籤（純文字）、內文樣式。內文元件：`quote`、`divider`、`vertical-photo`、`horizontal-photo`、`practice`（實際練習活頁紙）。分享按鈕 `share-buttons.vue`（目前只開放複製連結，Threads、LinkedIn 按鈕在檔案中註解保留；網址在點擊時從瀏覽器取得）。
+- **已完成**：`/blog` 的 Header（`blog-header.vue`）、資料夾分類、年份篩選、文章列、空狀態。文章頁 `pages/blog/[id].vue`：Header（返回列表）、格子紙封面、日期、大標、標籤（純文字）、內文樣式。內文元件：`quote`、`highlight`（句中螢光筆，quote 也用它）、`divider`、`vertical-photo`、`horizontal-photo`、`practice`（實際練習活頁紙）。分享按鈕 `share-buttons.vue`（目前只開放複製連結，Threads、LinkedIn 按鈕在檔案中註解保留；網址在點擊時從瀏覽器取得）。
 - **靜態生成**：`nuxt.config.ts` 開啟連結爬取，從 `/`、`/blog` 順著連結產生每篇文章頁。文章沒有出現在列表上就不會被產生。
 - **文章來源**：Nuxt Content 讀 `content/blog/*.md`，範例文章已刪除，新文章從 `content/blog/_template.md` 複製（`_` 開頭的檔案不會變成文章）。
 - **Nuxt Content 固定 3.7.1**：3.8.2 以後要求 Nuxt 3.19 以上（專案是 3.17.7）；3.8.0 的依賴套件已下架。升級 Nuxt 後才能升級 Content。3.7.1 不會用 `content.config.ts` 的 schema 擋錯，欄位檢查寫在 `pages/blog/index.vue`。
 - **尚未製作**：搜尋、清除篩選、分頁、Footer 與關鍵字貼紙、進度徽章、字典文章版型、標籤頁。
-- **延後**：SEO、分享卡、網域。目前列表頁只設定分頁標題與字體。
+- **SEO**：網域 `www.selina-dev.me`（`utils/posts.ts` 的 `SITE_URL`）。各頁 title、description、canonical、og；文章頁 JSON-LD；`server/routes/` 產生 `sitemap.xml`、`rss.xml`、`llms.txt`（要列在 `nuxt.config.ts` 的 `prerender.routes`）。
+- **GA4**：評估 ID `G-G6TPMX754E`，追蹤程式寫在 `nuxt.config.ts` 的 `app.head.script`，作品集和部落格共用。
+- **延後**：Open Graph 圖與分享卡。
 
 ## 技術選擇
 - Nuxt 3 + Nuxt Content（文章用 Markdown）
@@ -36,7 +38,7 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 - 樣式變數與分類 class：`assets/scss/app.scss`
 
 ## 程式規則
-- 元件檔名用 kebab-case（例如 `folder-tabs.vue`，template 裡寫 `<FolderTabs>`）。規劃中的元件：`quote`、`divider`、`vertical-photo`、`horizontal-photo`、`folder-tabs`、`keyword-sticker`、`next-step-card`、`share-buttons`、`post-row`。
+- 元件檔名用 kebab-case（例如 `folder-tabs.vue`，template 裡寫 `<FolderTabs>`）。規劃中的元件：`quote`、`highlight`（句中螢光筆，quote 也用它）、`divider`、`vertical-photo`、`horizontal-photo`、`folder-tabs`、`keyword-sticker`、`next-step-card`、`share-buttons`、`post-row`。
 - 在使用的地方明確 `import` 元件。`components/blog/` 在 `nuxt.config.ts` 設成全域、不加前綴（檔名 `post-row.vue` → `PostRow`），所以新元件的檔名不要和作品集元件撞名；名稱寫錯時建置不會失敗，只是畫面上不顯示。
 - SFC 區塊順序：`<template>` → `<script>` → `<style>`。目前套用在 `components/blog/`。
 - 文章內可以用的元件要註冊成 Nuxt Content 的 MDC 元件，讓 Markdown 裡能寫 `::quote` 等。寫作語法以 `doc/WRITING.md` 為準。Markdown 的 `>`、`---` 透過 `nuxt.config.ts` 的 `content.renderer.alias` 對應到 `Quote`、`Divider`。Quote 的顏色由文章頁 `provide('postType')` 決定。
@@ -65,4 +67,4 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 3. 列表頁的搜尋、分頁、進度徽章，以及 Footer（關鍵字貼紙）
 4. 字典文章版型、標籤頁
 5. 匯入 1～2 篇真實文章
-6. SEO（JSON-LD、sitemap、RSS）
+6. ~~SEO（JSON-LD、sitemap、RSS）~~ 已完成，剩 Open Graph 圖

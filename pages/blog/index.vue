@@ -41,7 +41,10 @@ import BlogHeader from "~/components/blog/blog-header.vue";
 import FolderTabs from "~/components/blog/folder-tabs.vue";
 import PostRow from "~/components/blog/post-row.vue";
 import {
+  BLOG_DESCRIPTION,
+  BLOG_TITLE,
   CATEGORIES,
+  SITE_URL,
   filterPosts,
   postYears,
   type FolderId,
@@ -73,7 +76,21 @@ const posts: Post[] = (data.value ?? []).map(({ path, ...rest }) => {
   return { ...rest, id: path.split("/").pop()! };
 });
 
-useHead({ title: "所有文章｜Selina’s Blog" });
+// 列表頁自己的 SEO 資訊，蓋過 nuxt.config.ts 裡作品集首頁的設定
+useHead({
+  title: `所有文章｜${BLOG_TITLE}`,
+  link: [
+    { rel: "canonical", href: `${SITE_URL}/blog` },
+    { rel: "alternate", type: "application/rss+xml", title: BLOG_TITLE, href: `${SITE_URL}/rss.xml` },
+  ],
+});
+useSeoMeta({
+  description: BLOG_DESCRIPTION,
+  ogTitle: BLOG_TITLE,
+  ogDescription: BLOG_DESCRIPTION,
+  ogType: "website",
+  ogUrl: `${SITE_URL}/blog`,
+});
 
 const folder = ref<FolderId>("all");
 const year = ref("all");

@@ -24,6 +24,15 @@ export default defineNuxtConfig({
         // Favicon
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.png' },
       ],
+      // Google Analytics 4（評估 ID 不是機密，本來就會出現在網頁原始碼）
+      // 站內換頁由 GA4 的「加強型評估」自動記錄，不用另外寫
+      script: [
+        { src: 'https://www.googletagmanager.com/gtag/js?id=G-G6TPMX754E', async: true },
+        {
+          innerHTML:
+            "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-G6TPMX754E');",
+        },
+      ],
       htmlAttrs: {
         lang: 'zh-Hant'
       },
@@ -68,7 +77,8 @@ export default defineNuxtConfig({
     preset: 'vercel',
     // 從首頁和列表頁出發，順著連結找出要產生的頁面（列表頁 → 各篇文章）
     // /_vercel/image 是 Vercel 執行時才有的圖片網址，不能預先產生，爬到要略過
-    prerender: { crawlLinks: true, routes: ['/', '/blog'], ignore: ['/_vercel'] },
+    // sitemap.xml、rss.xml、llms.txt 由 server/routes/ 產生，沒有頁面連過去，要列在這裡才會變成靜態檔
+    prerender: { crawlLinks: true, routes: ['/', '/blog', '/sitemap.xml', '/rss.xml', '/llms.txt'], ignore: ['/_vercel'] },
   }
   
 })

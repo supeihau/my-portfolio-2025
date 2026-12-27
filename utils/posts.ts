@@ -1,3 +1,8 @@
+/** 正式網址，SEO（canonical、og:url、sitemap、RSS、JSON-LD）都用它組完整網址 */
+export const SITE_URL = 'https://www.selina-dev.me'
+export const BLOG_TITLE = 'Selina’s Blog'
+export const BLOG_DESCRIPTION = 'Selina 的成長手帳：覺察室、軟體字典、講座小本本，記錄可以查、可以回頭看的學習與反思。'
+
 export const CATEGORIES = {
   murmur: { label: '覺察室' },
   dict: { label: '軟體字典' },
