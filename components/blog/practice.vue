@@ -13,7 +13,7 @@
 <style scoped>
 .practice {
   margin: 40px 0;
-  padding: 24px 32px 24px 48px;
+  padding: 24px 16px 24px 32px;
   isolation: isolate; /* 讓紙張的 z-index: -1 停在卡片內，不會跑到文章背景後面 */
 }
 /* 只有紙張傾斜，文字保持水平 */
@@ -40,7 +40,7 @@
   position: absolute;
   top: 32px;
   bottom: 32px;
-  left: 16px;
+  left: 12px;
   width: 16px;
   /* 約每 40px 一個洞，space 讓洞平均分布、不會被切掉；和文字行數無關 */
   background: radial-gradient(circle, var(--color-bg) 6px, var(--color-cover-line) 7px, transparent 8px) 0 0 / 16px 40px space;
