@@ -23,6 +23,7 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 - **Nuxt Content 固定 3.7.1**：3.8.2 以後要求 Nuxt 3.19 以上（專案是 3.17.7）；3.8.0 的依賴套件已下架。升級 Nuxt 後才能升級 Content。3.7.1 不會用 `content.config.ts` 的 schema 擋錯，欄位檢查寫在 `pages/blog/index.vue`。
 - **尚未製作**：搜尋、清除篩選、分頁、Footer 與關鍵字貼紙、進度徽章、字典文章版型、標籤頁。
 - **SEO**：網域 `www.selina-dev.me`（`utils/posts.ts` 的 `SITE_URL`）。各頁 title、description、canonical、og；文章頁 JSON-LD；`server/routes/` 產生 `sitemap.xml`、`rss.xml`、`llms.txt`（要列在 `nuxt.config.ts` 的 `prerender.routes`）。
+- **GA4**：評估 ID `G-G6TPMX754E`，追蹤程式寫在 `nuxt.config.ts` 的 `app.head.script`，作品集和部落格共用。
 - **延後**：Open Graph 圖與分享卡。
 
 ## 技術選擇

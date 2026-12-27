@@ -24,6 +24,15 @@ export default defineNuxtConfig({
         // Favicon
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.png' },
       ],
+      // Google Analytics 4（評估 ID 不是機密，本來就會出現在網頁原始碼）
+      // 站內換頁由 GA4 的「加強型評估」自動記錄，不用另外寫
+      script: [
+        { src: 'https://www.googletagmanager.com/gtag/js?id=G-G6TPMX754E', async: true },
+        {
+          innerHTML:
+            "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-G6TPMX754E');",
+        },
+      ],
       htmlAttrs: {
         lang: 'zh-Hant'
       },
