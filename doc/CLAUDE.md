@@ -22,7 +22,8 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 - **文章來源**：Nuxt Content 讀 `content/blog/*.md`，範例文章已刪除，新文章從 `content/blog/_template.md` 複製（`_` 開頭的檔案不會變成文章）。
 - **Nuxt Content 固定 3.7.1**：3.8.2 以後要求 Nuxt 3.19 以上（專案是 3.17.7）；3.8.0 的依賴套件已下架。升級 Nuxt 後才能升級 Content。3.7.1 不會用 `content.config.ts` 的 schema 擋錯，欄位檢查寫在 `pages/blog/index.vue`。
 - **尚未製作**：搜尋、清除篩選、分頁、Footer 與關鍵字貼紙、進度徽章、字典文章版型、標籤頁。
-- **延後**：SEO、分享卡、網域。目前列表頁只設定分頁標題與字體。
+- **SEO**：網域 `www.selina-dev.me`（`utils/posts.ts` 的 `SITE_URL`）。各頁 title、description、canonical、og；文章頁 JSON-LD；`server/routes/` 產生 `sitemap.xml`、`rss.xml`、`llms.txt`（要列在 `nuxt.config.ts` 的 `prerender.routes`）。
+- **延後**：Open Graph 圖與分享卡。
 
 ## 技術選擇
 - Nuxt 3 + Nuxt Content（文章用 Markdown）
@@ -65,4 +66,4 @@ Selina 的個人成長部落格：拼貼手帳風格，三種文章（覺察室�
 3. 列表頁的搜尋、分頁、進度徽章，以及 Footer（關鍵字貼紙）
 4. 字典文章版型、標籤頁
 5. 匯入 1～2 篇真實文章
-6. SEO（JSON-LD、sitemap、RSS）
+6. ~~SEO（JSON-LD、sitemap、RSS）~~ 已完成，剩 Open Graph 圖

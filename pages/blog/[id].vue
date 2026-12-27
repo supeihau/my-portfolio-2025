@@ -30,6 +30,7 @@
 <script setup lang="ts">
 import BlogHeader from "~/components/blog/blog-header.vue";
 import ShareButtons from "~/components/blog/share-buttons.vue";
+import { BLOG_TITLE, SITE_URL } from "~/utils/posts";
 
 const id = useRoute().params.id as string;
 const { data } = await useAsyncData(`blog-${id}`, () =>
@@ -41,10 +42,25 @@ const post = data.value;
 provide("postType", post.type); // Quote 依文章分類決定螢光筆顏色
 
 // 每篇文章自己的 SEO 資訊，蓋過 nuxt.config.ts 裡作品集首頁的設定
-const url = `https://www.selina-dev.me/blog/${id}`;
+const url = `${SITE_URL}/blog/${id}`;
+// 結構化資料：告訴 Google、AI 搜尋這是一篇文章、誰寫的、什麼時候寫的
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.summary,
+  datePublished: post.date,
+  inLanguage: "zh-Hant",
+  keywords: post.tags.join(", "),
+  url,
+  mainEntityOfPage: url,
+  author: { "@type": "Person", name: "蘇姵華", alternateName: "Selina", url: `${SITE_URL}/` },
+  isPartOf: { "@type": "Blog", name: BLOG_TITLE, url: `${SITE_URL}/blog` },
+};
 useHead({
-  title: `${post.title}｜Selina’s Blog`,
+  title: `${post.title}｜${BLOG_TITLE}`,
   link: [{ rel: "canonical", href: url }],
+  script: [{ type: "application/ld+json", innerHTML: JSON.stringify(jsonLd) }],
 });
 useSeoMeta({
   description: post.summary,

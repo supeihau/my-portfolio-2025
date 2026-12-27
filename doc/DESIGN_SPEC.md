@@ -231,7 +231,7 @@ related: [seo]
 
 ## 6. SEO / GEO 需求
 
-> **專案決定：SEO 延後製作。** 分享卡和網域之後再確認；需要完整網址的項目（canonical、`og:url`、sitemap、RSS、JSON-LD 網址）在確認網域前不啟用。SEO 完成前上線，部落格會沿用作品集的描述和分享資訊。語意化 HTML 不延後。分享卡確認前，不做「下載分享卡」按鈕。
+> **專案決定：** 網域是 `https://www.selina-dev.me`（程式裡用 `utils/posts.ts` 的 `SITE_URL`）。已完成：每頁 title、description、canonical、og 標題／描述／網址；文章頁 JSON-LD `BlogPosting`；`/sitemap.xml`、`/rss.xml`、`/llms.txt`（`server/routes/` 在建置時產生靜態檔）；`robots.txt` 指向 sitemap。**Open Graph 圖延後**（分享卡設計確認後再做），分享卡確認前不做「下載分享卡」按鈕。字典的 `DefinedTerm` 和標籤頁連結，等那兩種頁面做好再補。
 
 - 每篇：`<title>`、meta description（用 `summary`）、Open Graph 圖（拼貼風分享卡）、canonical。
 - 結構化資料（JSON-LD）：

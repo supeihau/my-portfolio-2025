@@ -1,2 +1,4 @@
 User-Agent: *
 Allow: /
+
+Sitemap: https://www.selina-dev.me/sitemap.xml

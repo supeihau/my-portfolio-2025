@@ -68,7 +68,8 @@ export default defineNuxtConfig({
     preset: 'vercel',
     // 從首頁和列表頁出發，順著連結找出要產生的頁面（列表頁 → 各篇文章）
     // /_vercel/image 是 Vercel 執行時才有的圖片網址，不能預先產生，爬到要略過
-    prerender: { crawlLinks: true, routes: ['/', '/blog'], ignore: ['/_vercel'] },
+    // sitemap.xml、rss.xml、llms.txt 由 server/routes/ 產生，沒有頁面連過去，要列在這裡才會變成靜態檔
+    prerender: { crawlLinks: true, routes: ['/', '/blog', '/sitemap.xml', '/rss.xml', '/llms.txt'], ignore: ['/_vercel'] },
   }
   
 })
